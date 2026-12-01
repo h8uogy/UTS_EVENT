@@ -1,0 +1,181 @@
+
+/* ========================================
+   GLOBAL RESET
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ========================================
+   BODY
+======================================== */
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: #ffffff;
+
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    line-height: 1.5;
+}
+
+/* ========================================
+   REQUEST CONTAINER
+======================================== */
+
+.request-container {
+    width: 100%;
+    max-width: 430px;
+
+    padding: 35px;
+
+    background: #1e293b;
+
+    border: 1px solid #334155;
+    border-radius: 18px;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.music-icon {
+    font-size: 45px;
+    text-align: center;
+    color: #60a5fa;
+    margin-bottom: 10px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #94a3b8;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+/* ========================================
+   FORM
+======================================== */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+
+    background: #0f172a;
+    color: white;
+
+    border: 1px solid #475569;
+    border-radius: 8px;
+
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+/* ========================================
+   BUTTON
+======================================== */
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+
+    background: #3b82f6;
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: #2563eb;
+}
+
+button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   MESSAGE
+======================================== */
+
+#message {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 14px;
+    min-height: 20px;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 30px;
+}
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 480px) {
+
+    .request-container {
+        padding: 25px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+}

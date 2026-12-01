@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SongQueue administrator dashboard.">
+
+    <title>SongQueue | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+
+    <!-- LOGIN SECTION -->
+
+    <section id="loginSection" class="login-section">
+
+        <div class="login-container">
+
+            <div class="music-icon" aria-hidden="true">♫</div>
+
+            <h1>SongQueue</h1>
+            <p>Administrator Login</p>
+
+            <form id="loginForm">
+
+                <label for="adminEmail">Email</label>
+                <input
+                    type="email"
+                    id="adminEmail"
+                    name="email"
+                    placeholder="Admin email"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="adminPassword">Password</label>
+                <input
+                    type="password"
+                    id="adminPassword"
+                    name="password"
+                    placeholder="Password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit">Login</button>
+
+            </form>
+
+            <p id="loginMessage" aria-live="polite"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ADMIN DASHBOARD -->
+
+    <main id="adminDashboard" hidden>
+
+        <header class="topbar">
+
+            <div>
+                <h1>SongQueue</h1>
+                <p>Song Request Dashboard</p>
+            </div>
+
+            <button
+                type="button"
+                id="logoutButton"
+                class="logout-button"
+            >
+                Logout
+            </button>
+
+        </header>
+
+
+        <section class="dashboard-content">
+
+            <!-- STATISTICS -->
+
+            <div class="stats-container">
+
+                <div class="stat-card">
+                    <p>Total Requests</p>
+                    <h2 id="totalRequests">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Today's Requests</p>
+                    <h2 id="todayRequests">0</h2>
+                </div>
+
+            </div>
+
+
+            <!-- REQUEST LIST -->
+
+            <section class="requests-section">
+
+                <div class="section-header">
+
+                    <div>
+                        <h2>Song Requests</h2>
+                        <p>All submitted song requests appear here.</p>
+                    </div>
+
+                    <div>
+                        <label for="searchRequests">Search requests</label>
+                        <input
+                            type="search"
+                            id="searchRequests"
+                            placeholder="Search songs or artists..."
+                        >
+                    </div>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">Song Title</th>
+                                <th scope="col">Artist</th>
+                                <th scope="col">Requested By</th>
+                                <th scope="col">Date & Time</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="requestList">
+
+                            <tr>
+                                <td colspan="5" class="empty-message">
+                                    Loading requests...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="requestMessage" aria-live="polite"></p>
+
+            </section>
+
+        </section>
+
+        <footer>
+            SongQueue Admin Dashboard
+        </footer>
+
+    </main>
+
+    <script type="module" src="js/admin.js"></script>
+
+</body>
+</html>
