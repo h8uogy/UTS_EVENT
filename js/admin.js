@@ -9,18 +9,11 @@ import {
     signInWithEmailAndPassword,
     signOut
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-
-// ========================================
-// ADMIN CONFIGURATION
-// ========================================
-
-// Keep your existing Firebase Authentication UID here.
+// Admin
 const ADMIN_UID = "kI3t54wFErVS1hNnL49xSgZyWlH3";
 
-// ========================================
-// HTML ELEMENTS
-// ========================================
 
+// html-elements
 const loginSection = document.getElementById("loginSection");
 const adminDashboard = document.getElementById("adminDashboard");
 
@@ -36,10 +29,8 @@ const requestMessage = document.getElementById("requestMessage");
 const totalRequests = document.getElementById("totalRequests");
 const todayRequests = document.getElementById("todayRequests");
 
-// ========================================
-// CHECK HTML ELEMENTS
-// ========================================
 
+// check elements 
 const requiredElements = [
     loginSection,
     adminDashboard,
@@ -57,17 +48,12 @@ if (requiredElements.some(element => !element)) {
     throw new Error("Some required HTML elements are missing. Check admin.html.");
 }
 
-// ========================================
-// DATA
-// ========================================
-
+// data
 let allRequests = [];
 let unsubscribeRequests = null;
 
-// ========================================
-// LOGIN
-// ========================================
 
+// Login
 loginForm.addEventListener("submit", async (event) => {
 
     event.preventDefault();
@@ -103,10 +89,8 @@ loginForm.addEventListener("submit", async (event) => {
     }
 });
 
-// ========================================
-// AUTHENTICATION CHECK
-// ========================================
 
+// AUTH checker
 onAuthStateChanged(auth, async (user) => {
 
     if (user && user.uid === ADMIN_UID) {
@@ -137,10 +121,8 @@ onAuthStateChanged(auth, async (user) => {
 
 });
 
-// ========================================
-// SHOW DASHBOARD
-// ========================================
 
+// dashboard
 function showDashboard() {
 
     loginSection.hidden = true;
@@ -151,10 +133,8 @@ function showDashboard() {
     startDashboard();
 }
 
-// ========================================
-// START REAL-TIME LISTENER
-// ========================================
 
+// listiner
 function startDashboard() {
 
     if (unsubscribeRequests) return;
@@ -186,10 +166,8 @@ function startDashboard() {
     );
 }
 
-// ========================================
-// STOP LISTENER
-// ========================================
 
+// stop list
 function stopDashboard() {
 
     if (unsubscribeRequests) {
@@ -211,10 +189,8 @@ function stopDashboard() {
 
 }
 
-// ========================================
-// UPDATE STATISTICS
-// ========================================
 
+// stats
 function updateStatistics() {
 
     totalRequests.textContent = allRequests.length;
@@ -235,10 +211,8 @@ function updateStatistics() {
 
 }
 
-// ========================================
-// DISPLAY REQUESTS
-// ========================================
 
+// resquest
 function displayRequests(requests) {
 
     requestList.innerHTML = "";
@@ -304,10 +278,8 @@ function displayRequests(requests) {
 
 }
 
-// ========================================
-// SEARCH REQUESTS
-// ========================================
 
+// search request
 function filterRequests() {
 
     const searchValue = searchRequests.value.toLowerCase().trim();
@@ -332,10 +304,8 @@ function filterRequests() {
 
 searchRequests.addEventListener("input", filterRequests);
 
-// ========================================
-// LOGOUT
-// ========================================
 
+// logout
 logoutButton.addEventListener("click", async () => {
 
     logoutButton.disabled = true;

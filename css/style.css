@@ -1,17 +1,8 @@
-
-/* ========================================
-   GLOBAL RESET
-======================================== */
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-
-/* ========================================
-   BODY
-======================================== */
 
 body {
     font-family: Arial, sans-serif;
@@ -28,10 +19,6 @@ body {
     line-height: 1.5;
 }
 
-/* ========================================
-   REQUEST CONTAINER
-======================================== */
-
 .request-container {
     width: 100%;
     max-width: 430px;
@@ -47,10 +34,6 @@ body {
 
     overflow-wrap: anywhere;
 }
-
-/* ========================================
-   HEADER
-======================================== */
 
 .music-icon {
     font-size: 45px;
@@ -71,10 +54,6 @@ h1 {
     margin-bottom: 30px;
     font-size: 14px;
 }
-
-/* ========================================
-   FORM
-======================================== */
 
 form {
     display: flex;
@@ -106,10 +85,6 @@ input:focus {
     border-color: #3b82f6;
     box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
 }
-
-/* ========================================
-   BUTTON
-======================================== */
 
 button {
     width: 100%;
@@ -143,10 +118,6 @@ button:disabled {
     cursor: not-allowed;
 }
 
-/* ========================================
-   MESSAGE
-======================================== */
-
 #message {
     text-align: center;
     margin-top: 18px;
@@ -154,20 +125,12 @@ button:disabled {
     min-height: 20px;
 }
 
-/* ========================================
-   FOOTER
-======================================== */
-
 footer {
     text-align: center;
     color: #64748b;
     font-size: 12px;
     margin-top: 30px;
 }
-
-/* ========================================
-   MOBILE RESPONSIVENESS
-======================================== */
 
 @media (max-width: 480px) {
 

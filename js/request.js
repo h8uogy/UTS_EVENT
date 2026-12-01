@@ -1,19 +1,14 @@
 
 import { addRequest } from "./firebase.js";
 
-// ========================================
-// HTML ELEMENTS
-// ========================================
-
+//elements
 const songForm = document.getElementById("songForm");
 const songTitleInput = document.getElementById("songTitle");
 const artistInput = document.getElementById("artist");
 const requesterInput = document.getElementById("requester");
 const message = document.getElementById("message");
 
-// ========================================
-// CHECK REQUIRED ELEMENTS
-// ========================================
+//elements
 
 if (
     songForm &&
@@ -35,17 +30,13 @@ if (
             return;
         }
 
-        // ========================================
-        // GET INPUT VALUES
-        // ========================================
+       //fetch value
 
         const songTitle = songTitleInput.value.trim();
         const artist = artistInput.value.trim();
         const requester = requesterInput.value.trim();
 
-        // ========================================
-        // VALIDATE INPUTS
-        // ========================================
+        //validation
 
         if (!songTitle || !artist) {
 
@@ -67,10 +58,8 @@ if (
             return;
         }
 
-        // ========================================
-        // SUBMIT REQUEST
-        // ========================================
-
+        
+        // submit resquest
         submitButton.disabled = true;
         submitButton.textContent = "Submitting...";
 

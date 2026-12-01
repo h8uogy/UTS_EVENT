@@ -13,9 +13,6 @@ import {
 
 import { getAuth } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-// ========================================
-// FIREBASE CONFIGURATION
-// ========================================
 
 const firebaseConfig = {
     apiKey: "AIzaSyAX3qSFUf2OtLTCJ2CMslLmxd4NR7UykYg",
@@ -25,11 +22,7 @@ const firebaseConfig = {
     messagingSenderId: "330172463878",
     appId: "1:330172463878:web:2a85d848db617203fbbc87"
 };
-
-// ========================================
-// INITIALIZE FIREBASE
-// ========================================
-
+//initialize
 const app = initializeApp(firebaseConfig);
 
 export const db = getFirestore(app);
@@ -37,10 +30,7 @@ export const auth = getAuth(app);
 
 const requestsCollection = collection(db, "songRequests");
 
-// ========================================
-// SUBMIT SONG REQUEST
-// ========================================
-
+//submit request
 export async function addRequest(song) {
 
     if (!song || typeof song !== "object") {
@@ -85,10 +75,7 @@ export async function addRequest(song) {
     return docRef.id;
 }
 
-// ========================================
-// REAL-TIME SONG REQUEST LISTENER
-// ========================================
-
+//listiner
 export function subscribeToRequests(callback, onError) {
 
     if (typeof callback !== "function") {
