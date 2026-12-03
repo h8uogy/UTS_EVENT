@@ -139,13 +139,10 @@ button {
     grid-template-columns: 1fr 2fr 1fr;
     align-items: center;
     gap: 15px;
-
     padding: 10px 25px;
     background: var(--purple);
-
     border: 5px solid #3510d8;
     border-radius: 50px;
-
     box-shadow: 0 0 15px rgba(135, 72, 245, 0.3);
 }
 
@@ -323,19 +320,99 @@ tbody tr:hover {
 }
 
 /* ==============================
-   REQUEST STATUS
+   REQUEST STATUS BADGES
 ============================== */
 
 .status-badge {
     display: inline-block;
     padding: 4px 11px;
     border-radius: 20px;
-    background: rgba(34, 197, 94, 0.15);
-    color: #86efac;
     font-family: Arial, sans-serif;
     font-size: 11px;
     font-weight: 600;
     white-space: nowrap;
+}
+
+.status-badge.received {
+    background: rgba(148, 163, 184, 0.15);
+    color: #e2e8f0;
+}
+
+.status-badge.done {
+    background: rgba(34, 197, 94, 0.15);
+    color: #86efac;
+}
+
+.status-badge.skipped {
+    background: rgba(239, 68, 68, 0.15);
+    color: #fca5a5;
+}
+
+/* ==============================
+   STATUS ACTION BUTTONS
+============================== */
+
+.status-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    margin-top: 9px;
+    flex-wrap: wrap;
+}
+
+.status-action {
+    padding: 6px 10px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* DONE BUTTON */
+
+.done-button {
+    color: #86efac;
+    background: rgba(34, 197, 94, 0.15);
+    border-color: rgba(34, 197, 94, 0.4);
+}
+
+.done-button:hover,
+.done-button.active {
+    color: #ffffff;
+    background: #16a34a;
+    border-color: #16a34a;
+}
+
+/* SKIPPED BUTTON */
+
+.skipped-button {
+    color: #fca5a5;
+    background: rgba(239, 68, 68, 0.15);
+    border-color: rgba(239, 68, 68, 0.4);
+}
+
+.skipped-button:hover,
+.skipped-button.active {
+    color: #ffffff;
+    background: #dc2626;
+    border-color: #dc2626;
+}
+
+/* BUTTON FOCUS */
+
+.status-action:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+}
+
+.status-action:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 /* ==============================
@@ -431,6 +508,15 @@ tbody tr:hover {
 
     td {
         font-size: 13px;
+    }
+
+    .status-actions {
+        gap: 5px;
+    }
+
+    .status-action {
+        padding: 6px 8px;
+        font-size: 10px;
     }
 }
 

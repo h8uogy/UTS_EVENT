@@ -1,6 +1,7 @@
 
 import {
     subscribeToRequests,
+    updateRequestStatus,
     auth
 } from "./firebase.js";
 
@@ -272,15 +273,11 @@ function getRequestDate(request) {
 
 function updateStatistics() {
 
-    // Total Requests
     totalRequests.textContent = allRequests.length;
 
-
-    // Latest Request
     if (allRequests.length === 0) {
 
         latestRequest.textContent = "No requests yet";
-
         return;
 
     }
@@ -295,7 +292,6 @@ function updateStatistics() {
     if (requestsWithDates.length === 0) {
 
         latestRequest.textContent = "Recently received";
-
         return;
 
     }
@@ -308,9 +304,75 @@ function updateStatistics() {
         }
     );
 
-    const songTitle = newestRequest.request.songTitle || "Unknown Song";
+    latestRequest.textContent =
+        newestRequest.request.songTitle || "Unknown Song";
 
-    latestRequest.textContent = songTitle;
+}
+
+
+// ==========================================
+// CREATE STATUS BUTTON
+// ==========================================
+
+function createStatusButton(request, status, label, symbol) {
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = `status-action ${status}-button`;
+    button.textContent = `${symbol} ${label}`;
+
+    const currentStatus = request.status || "received";
+
+    if (currentStatus === status) {
+
+        button.classList.add("active");
+        button.setAttribute("aria-pressed", "true");
+
+    } else {
+
+        button.setAttribute("aria-pressed", "false");
+
+    }
+
+    button.addEventListener("click", async () => {
+
+        if (button.disabled || currentStatus === status) return;
+
+        const buttons = button.parentElement.querySelectorAll("button");
+
+        buttons.forEach(item => {
+            item.disabled = true;
+        });
+
+        requestMessage.textContent =
+            `Updating "${request.songTitle}"...`;
+
+        try {
+
+            await updateRequestStatus(request.id, status);
+
+            requestMessage.textContent =
+                `"${request.songTitle}" marked as ${label.toLowerCase()}.`;
+
+        } catch (error) {
+
+            console.error("Status update error:", error);
+
+            requestMessage.textContent =
+                "Unable to update status. Check your Firestore permissions.";
+
+        } finally {
+
+            buttons.forEach(item => {
+                item.disabled = false;
+            });
+
+        }
+
+    });
+
+    return button;
 
 }
 
@@ -342,7 +404,6 @@ function displayRequests(requests) {
 
     }
 
-
     requests.forEach((request, index) => {
 
         const row = document.createElement("tr");
@@ -353,29 +414,57 @@ function displayRequests(requests) {
         const requesterCell = document.createElement("td");
         const statusCell = document.createElement("td");
 
-
         // Request number
         numberCell.textContent = index + 1;
 
-
         // Song information
         titleCell.textContent = request.songTitle || "Unknown Song";
-
         artistCell.textContent = request.artist || "Unknown Artist";
-
         requesterCell.textContent = request.requester || "Anonymous";
 
+        // Current status
+        const currentStatus = request.status || "received";
 
-        // Request status
         const statusBadge = document.createElement("span");
 
-        statusBadge.className = "status-badge";
-        statusBadge.textContent = "Received";
+        statusBadge.className = `status-badge ${currentStatus}`;
 
-        statusCell.appendChild(statusBadge);
+        if (currentStatus === "done") {
 
+            statusBadge.textContent = "Done";
 
-        // Append cells
+        } else if (currentStatus === "skipped") {
+
+            statusBadge.textContent = "Skipped";
+
+        } else {
+
+            statusBadge.textContent = "Received";
+
+        }
+
+        // Status buttons
+        const statusButtons = document.createElement("div");
+        statusButtons.className = "status-actions";
+
+        const doneButton = createStatusButton(
+            request,
+            "done",
+            "Done",
+            "✓"
+        );
+
+        const skippedButton = createStatusButton(
+            request,
+            "skipped",
+            "Skipped",
+            "✕"
+        );
+
+        statusButtons.append(doneButton, skippedButton);
+
+        statusCell.append(statusBadge, statusButtons);
+
         row.append(
             numberCell,
             titleCell,
@@ -404,9 +493,7 @@ function filterRequests() {
     const filteredRequests = allRequests.filter(request => {
 
         const songTitle = (request.songTitle || "").toLowerCase();
-
         const artist = (request.artist || "").toLowerCase();
-
         const requester = (request.requester || "").toLowerCase();
 
         return (

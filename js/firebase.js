@@ -8,21 +8,32 @@ import {
     query,
     orderBy,
     onSnapshot,
-    serverTimestamp
+    serverTimestamp,
+    doc,
+    updateDoc
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 import { getAuth } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 
+// ==========================================
+// FIREBASE CONFIGURATION
+// ==========================================
+
 const firebaseConfig = {
-    apiKey: "AIzaSyAX3qSFUf2OtLTCJ2CMslLmxd4NR7UykYg",
-    authDomain: "songqueue-59d22.firebaseapp.com",
-    projectId: "songqueue-59d22",
-    storageBucket: "songqueue-59d22.firebasestorage.app",
-    messagingSenderId: "330172463878",
-    appId: "1:330172463878:web:2a85d848db617203fbbc87"
+  apiKey: "AIzaSyAX3qSFUf2OtLTCJ2CMslLmxd4NR7UykYg",
+  authDomain: "songqueue-59d22.firebaseapp.com",
+  projectId: "songqueue-59d22",
+  storageBucket: "songqueue-59d22.firebasestorage.app",
+  messagingSenderId: "330172463878",
+  appId: "1:330172463878:web:2a85d848db617203fbbc87"
 };
-//initialize
+
+
+// ==========================================
+// INITIALIZE FIREBASE
+// ==========================================
+
 const app = initializeApp(firebaseConfig);
 
 export const db = getFirestore(app);
@@ -30,7 +41,13 @@ export const auth = getAuth(app);
 
 const requestsCollection = collection(db, "songRequests");
 
-//submit request
+const ADMIN_UID = "kI3t54wFErVS1hNnL49xSgZyWlH3";
+
+
+// ==========================================
+// SUBMIT SONG REQUEST
+// ==========================================
+
 export async function addRequest(song) {
 
     if (!song || typeof song !== "object") {
@@ -69,13 +86,47 @@ export async function addRequest(song) {
         songTitle,
         artist,
         requester,
+        status: "received",
         createdAt: serverTimestamp()
     });
 
     return docRef.id;
 }
 
-//listiner
+
+// ==========================================
+// UPDATE SONG REQUEST STATUS
+// ==========================================
+
+export async function updateRequestStatus(requestId, status) {
+
+    if (!requestId || typeof requestId !== "string") {
+        throw new Error("Invalid request ID.");
+    }
+
+    const allowedStatuses = ["done", "skipped"];
+
+    if (!allowedStatuses.includes(status)) {
+        throw new Error("Invalid request status.");
+    }
+
+    if (!auth.currentUser || auth.currentUser.uid !== ADMIN_UID) {
+        throw new Error("Unauthorized status update.");
+    }
+
+    const requestRef = doc(db, "songRequests", requestId);
+
+    await updateDoc(requestRef, {
+        status,
+        updatedAt: serverTimestamp()
+    });
+}
+
+
+// ==========================================
+// REAL-TIME REQUEST LISTENER
+// ==========================================
+
 export function subscribeToRequests(callback, onError) {
 
     if (typeof callback !== "function") {
@@ -114,3 +165,4 @@ export function subscribeToRequests(callback, onError) {
         }
     );
 }
+
