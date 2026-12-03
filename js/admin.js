@@ -9,11 +9,20 @@ import {
     signInWithEmailAndPassword,
     signOut
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-// Admin
+
+
+// ==========================================
+// ADMIN CONFIGURATION
+// ==========================================
+
 const ADMIN_UID = "kI3t54wFErVS1hNnL49xSgZyWlH3";
 
 
-// html-elements
+// ==========================================
+// HTML ELEMENTS
+// ==========================================
+
+// Login
 const loginSection = document.getElementById("loginSection");
 const adminDashboard = document.getElementById("adminDashboard");
 
@@ -22,15 +31,20 @@ const loginMessage = document.getElementById("loginMessage");
 
 const logoutButton = document.getElementById("logoutButton");
 
+// Requests
 const requestList = document.getElementById("requestList");
 const searchRequests = document.getElementById("searchRequests");
 const requestMessage = document.getElementById("requestMessage");
 
+// Statistics
 const totalRequests = document.getElementById("totalRequests");
-const todayRequests = document.getElementById("todayRequests");
+const latestRequest = document.getElementById("latestRequest");
 
 
-// check elements 
+// ==========================================
+// ELEMENT VALIDATION
+// ==========================================
+
 const requiredElements = [
     loginSection,
     adminDashboard,
@@ -41,19 +55,28 @@ const requiredElements = [
     searchRequests,
     requestMessage,
     totalRequests,
-    todayRequests
+    latestRequest
 ];
 
 if (requiredElements.some(element => !element)) {
-    throw new Error("Some required HTML elements are missing. Check admin.html.");
+    throw new Error(
+        "Some required HTML elements are missing. Check admin.html."
+    );
 }
 
-// data
+
+// ==========================================
+// DATA
+// ==========================================
+
 let allRequests = [];
 let unsubscribeRequests = null;
 
 
-// Login
+// ==========================================
+// ADMIN LOGIN
+// ==========================================
+
 loginForm.addEventListener("submit", async (event) => {
 
     event.preventDefault();
@@ -87,10 +110,14 @@ loginForm.addEventListener("submit", async (event) => {
         loginButton.textContent = "Login";
 
     }
+
 });
 
 
-// AUTH checker
+// ==========================================
+// AUTHENTICATION CHECKER
+// ==========================================
+
 onAuthStateChanged(auth, async (user) => {
 
     if (user && user.uid === ADMIN_UID) {
@@ -112,17 +139,26 @@ onAuthStateChanged(auth, async (user) => {
             loginMessage.style.color = "#ef4444";
 
             try {
+
                 await signOut(auth);
+
             } catch (error) {
+
                 console.error("Unauthorized sign-out error:", error);
+
             }
+
         }
+
     }
 
 });
 
 
-// dashboard
+// ==========================================
+// SHOW DASHBOARD
+// ==========================================
+
 function showDashboard() {
 
     loginSection.hidden = true;
@@ -131,43 +167,62 @@ function showDashboard() {
     loginMessage.textContent = "";
 
     startDashboard();
+
 }
 
 
-// listiner
+// ==========================================
+// START REAL-TIME DASHBOARD
+// ==========================================
+
 function startDashboard() {
 
     if (unsubscribeRequests) return;
 
     requestMessage.textContent = "Loading requests...";
 
-    unsubscribeRequests = subscribeToRequests(
+    try {
 
-        (requests) => {
+        unsubscribeRequests = subscribeToRequests(
 
-            allRequests = requests;
+            (requests) => {
 
-            updateStatistics();
-            filterRequests();
+                allRequests = Array.isArray(requests) ? requests : [];
 
-            requestMessage.textContent = "";
+                updateStatistics();
+                filterRequests();
 
-        },
+                requestMessage.textContent = "";
 
-        (error) => {
+            },
 
-            console.error("Request loading error:", error);
+            (error) => {
 
-            requestMessage.textContent =
-                "Unable to load requests. Check your Firestore rules and internet connection.";
+                console.error("Request loading error:", error);
 
-        }
+                requestMessage.textContent =
+                    "Unable to load requests. Check your Firestore rules and internet connection.";
 
-    );
+            }
+
+        );
+
+    } catch (error) {
+
+        console.error("Dashboard initialization error:", error);
+
+        requestMessage.textContent =
+            "Unable to initialize the dashboard.";
+
+    }
+
 }
 
 
-// stop list
+// ==========================================
+// STOP DASHBOARD
+// ==========================================
+
 function stopDashboard() {
 
     if (unsubscribeRequests) {
@@ -182,7 +237,7 @@ function stopDashboard() {
     requestList.innerHTML = "";
 
     totalRequests.textContent = "0";
-    todayRequests.textContent = "0";
+    latestRequest.textContent = "No requests yet";
 
     requestMessage.textContent = "";
     searchRequests.value = "";
@@ -190,45 +245,103 @@ function stopDashboard() {
 }
 
 
-// stats
-function updateStatistics() {
+// ==========================================
+// DATE HELPER
+// ==========================================
 
-    totalRequests.textContent = allRequests.length;
+function getRequestDate(request) {
 
-    const today = new Date().toDateString();
+    if (!request.createdAt) return null;
 
-    const todayCount = allRequests.filter((request) => {
+    if (typeof request.createdAt.toDate === "function") {
+        return request.createdAt.toDate();
+    }
 
-        if (!request.createdAt || typeof request.createdAt.toDate !== "function") {
-            return false;
-        }
+    if (request.createdAt instanceof Date) {
+        return request.createdAt;
+    }
 
-        return request.createdAt.toDate().toDateString() === today;
-
-    }).length;
-
-    todayRequests.textContent = todayCount;
+    return null;
 
 }
 
 
-// resquest
+// ==========================================
+// UPDATE STATISTICS
+// ==========================================
+
+function updateStatistics() {
+
+    // Total Requests
+    totalRequests.textContent = allRequests.length;
+
+
+    // Latest Request
+    if (allRequests.length === 0) {
+
+        latestRequest.textContent = "No requests yet";
+
+        return;
+
+    }
+
+    const requestsWithDates = allRequests
+        .map(request => ({
+            request,
+            date: getRequestDate(request)
+        }))
+        .filter(item => item.date && !isNaN(item.date.getTime()));
+
+    if (requestsWithDates.length === 0) {
+
+        latestRequest.textContent = "Recently received";
+
+        return;
+
+    }
+
+    const newestRequest = requestsWithDates.reduce(
+        (latest, current) => {
+
+            return current.date > latest.date ? current : latest;
+
+        }
+    );
+
+    const songTitle = newestRequest.request.songTitle || "Unknown Song";
+
+    latestRequest.textContent = songTitle;
+
+}
+
+
+// ==========================================
+// DISPLAY REQUESTS
+// ==========================================
+
 function displayRequests(requests) {
 
     requestList.innerHTML = "";
 
     if (requests.length === 0) {
 
-        requestList.innerHTML = `
-            <tr>
-                <td colspan="5" class="empty-message">
-                    No song requests yet.
-                </td>
-            </tr>
-        `;
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+
+        cell.colSpan = 5;
+        cell.className = "empty-message";
+
+        cell.textContent = allRequests.length === 0
+            ? "No song requests yet."
+            : "No matching song requests found.";
+
+        row.appendChild(cell);
+        requestList.appendChild(row);
 
         return;
+
     }
+
 
     requests.forEach((request, index) => {
 
@@ -238,38 +351,37 @@ function displayRequests(requests) {
         const titleCell = document.createElement("td");
         const artistCell = document.createElement("td");
         const requesterCell = document.createElement("td");
-        const dateCell = document.createElement("td");
+        const statusCell = document.createElement("td");
 
+
+        // Request number
         numberCell.textContent = index + 1;
 
+
+        // Song information
         titleCell.textContent = request.songTitle || "Unknown Song";
+
         artistCell.textContent = request.artist || "Unknown Artist";
+
         requesterCell.textContent = request.requester || "Anonymous";
 
-        if (
-            request.createdAt &&
-            typeof request.createdAt.toDate === "function"
-        ) {
 
-            const date = request.createdAt.toDate();
+        // Request status
+        const statusBadge = document.createElement("span");
 
-            dateCell.textContent = date.toLocaleString("en-PH", {
-                dateStyle: "medium",
-                timeStyle: "short"
-            });
+        statusBadge.className = "status-badge";
+        statusBadge.textContent = "Received";
 
-        } else {
+        statusCell.appendChild(statusBadge);
 
-            dateCell.textContent = "Processing...";
 
-        }
-
+        // Append cells
         row.append(
             numberCell,
             titleCell,
             artistCell,
             requesterCell,
-            dateCell
+            statusCell
         );
 
         requestList.appendChild(row);
@@ -279,15 +391,22 @@ function displayRequests(requests) {
 }
 
 
-// search request
+// ==========================================
+// SEARCH REQUESTS
+// ==========================================
+
 function filterRequests() {
 
-    const searchValue = searchRequests.value.toLowerCase().trim();
+    const searchValue = searchRequests.value
+        .toLowerCase()
+        .trim();
 
-    const filteredRequests = allRequests.filter((request) => {
+    const filteredRequests = allRequests.filter(request => {
 
         const songTitle = (request.songTitle || "").toLowerCase();
+
         const artist = (request.artist || "").toLowerCase();
+
         const requester = (request.requester || "").toLowerCase();
 
         return (
@@ -305,10 +424,14 @@ function filterRequests() {
 searchRequests.addEventListener("input", filterRequests);
 
 
-// logout
+// ==========================================
+// ADMIN LOGOUT
+// ==========================================
+
 logoutButton.addEventListener("click", async () => {
 
     logoutButton.disabled = true;
+    logoutButton.textContent = "Logging out...";
 
     try {
 
@@ -318,9 +441,13 @@ logoutButton.addEventListener("click", async () => {
 
         console.error("Logout error:", error);
 
+        requestMessage.textContent =
+            "Unable to log out. Please try again.";
+
     } finally {
 
         logoutButton.disabled = false;
+        logoutButton.textContent = "Logout";
 
     }
 
