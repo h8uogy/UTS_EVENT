@@ -1,8 +1,12 @@
+
+/* GLOBAL RESET*/
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
+
+/* BACKGROUND*/
 
 body {
     font-family: Arial, sans-serif;
@@ -14,7 +18,6 @@ body {
 
     padding: 25px;
 
-    /* Uploaded circus background */
     background:
         linear-gradient(
             rgba(45, 8, 13, 0.25),
@@ -31,7 +34,69 @@ body {
     line-height: 1.5;
 }
 
-/* Request container*/
+/* MAIN LAYOUT*/
+
+.main-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+
+    width: 100%;
+    max-width: 500px;
+}
+
+/* RULES CONTAINER*/
+
+.rules-container {
+    width: 100%;
+    padding: 25px;
+
+    background: #fff8e9;
+
+    border: 3px solid #d5a84d;
+    border-radius: 18px;
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.45),
+        0 0 0 6px rgba(91, 20, 27, 0.8);
+
+    color: #42171b;
+
+    overflow-wrap: anywhere;
+}
+
+/* RULES HEADING */
+
+.rules-container h2 {
+    text-align: center;
+
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: 1px;
+
+    color: #771e27;
+
+    margin-bottom: 15px;
+}
+
+/* RULES LIST */
+
+.rules-container ol {
+    padding-left: 22px;
+}
+
+.rules-container li {
+    font-size: 13px;
+    line-height: 1.6;
+
+    padding-left: 5px;
+    margin-bottom: 8px;
+
+    color: #5b2025;
+}
+
+/*SONG REQUEST CONTAINER*/
 
 .request-container {
     width: 100%;
@@ -39,7 +104,6 @@ body {
 
     padding: 38px;
 
-    /* Solid cream panel */
     background: #fff8e9;
 
     border: 3px solid #d5a84d;
@@ -52,7 +116,7 @@ body {
     overflow-wrap: anywhere;
 }
 
-/* MUSIC ICON*/
+/*MUSIC ICON*/
 
 .music-icon {
     font-size: 48px;
@@ -172,7 +236,7 @@ button:disabled {
     transform: none;
 }
 
-/* FEEDBACK MESSAGE */
+/* FEEDBACK MESSAGE*/
 
 #message {
     text-align: center;
@@ -196,7 +260,7 @@ footer {
     margin-top: 28px;
 }
 
-/* MOBILE RESPONSIVENESS */
+/* MOBILE */
 
 @media (max-width: 480px) {
 
@@ -205,6 +269,22 @@ footer {
 
         background-attachment: scroll;
         background-position: center;
+    }
+
+    .main-container {
+        gap: 15px;
+    }
+
+    .rules-container {
+        padding: 20px;
+    }
+
+    .rules-container h2 {
+        font-size: 18px;
+    }
+
+    .rules-container li {
+        font-size: 12px;
     }
 
     .request-container {

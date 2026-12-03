@@ -8,63 +8,100 @@
 
     <meta name="description" content="Submit your favorite song through CueTheMusic.">
 
-    <title>CueTheMusic| Request a Song</title>
+    <title>CueTheMusic | Request a Song</title>
 
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-    <main class="request-container">
+    <div class="main-container">
 
-        <div class="music-icon" aria-hidden="true">♫</div>
+        <!-- Rule-Container -->
+        <main class="rules-container">
 
-        <h1>CueTheMusic</h1>
+            <h2>REQUEST SONG RULES</h2>
+            <ol>
+                <li>
+                    <strong>Keep the Mood Positive</strong> -
+                    Avoid playing sad or depressing songs, especially
+                    when a teacher is present.
+                </li>
+                <li>
+                    <strong>Keep the Lyrics Clean</strong> -
+                    Songs containing profanity, vulgar language, or
+                    inappropriate content are not allowed.
+                </li>
+                <li>
+                    <strong>Be Considerate</strong> -
+                    Choose songs wisely and consider everyone's
+                    enjoyment. Make sure your requests are suitable
+                    for the whole class.
+                </li>
+                <li>
+                    <strong>Follow the Guidelines</strong> -
+                    Always remember and follow the rules before
+                    submitting a song request.
+                </li>
+            </ol>
 
-        <p class="subtitle">
-            Got a song in mind? Request it!
-        </p>
-
-        <form id="songForm" autocomplete="off">
-
-            <label for="songTitle">Song Title</label>
-
-            <input
-                type="text"
-                id="songTitle"
-                name="songTitle"
-                placeholder="Enter song title"
-                maxlength="120"
-                required
-            >
-
-            <label for="artist">Artist</label>
-
-            <input
-                type="text"
-                id="artist"
-                name="artist"
-                placeholder="Enter artist name"
-                maxlength="100"
-                required
-            >
-
-            <label for="requester">Your Name</label>
-
-            <input
-                type="text"
-                id="requester"
-                name="requester"
-                placeholder="Enter your name (optional)"
-                maxlength="60"
-            >
-
-            <button type="submit">
-                Submit Request
-            </button>
+        </main>
 
 
-    </main>
+        <!-- Request Container -->
+        <main class="request-container">
+
+            <div class="music-icon" aria-hidden="true">♫</div>
+
+            <h1>CueTheMusic</h1>
+
+            <p class="subtitle">
+                Got a song in mind? Request it!
+            </p>
+
+            <form id="songForm" autocomplete="off">
+
+                <label for="songTitle">Song Title</label>
+
+                <input
+                    type="text"
+                    id="songTitle"
+                    name="songTitle"
+                    placeholder="Enter song title"
+                    maxlength="120"
+                    required
+                >
+
+                <label for="artist">Artist</label>
+
+                <input
+                    type="text"
+                    id="artist"
+                    name="artist"
+                    placeholder="Enter artist name"
+                    maxlength="100"
+                    required
+                >
+
+                <label for="requester">Your Name</label>
+
+                <input
+                    type="text"
+                    id="requester"
+                    name="requester"
+                    placeholder="Enter your name (optional)"
+                    maxlength="60"
+                >
+
+                <button type="submit">
+                    Submit Request
+                </button>
+
+            </form>
+
+        </main>
+
+    </div>
 
     <script type="module" src="js/request.js"></script>
 
