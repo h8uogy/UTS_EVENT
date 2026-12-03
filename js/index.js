@@ -1,21 +1,19 @@
 
 import { addRequest } from "./firebase.js";
 
-//elements
+// Get HTML elements
 const songForm = document.getElementById("songForm");
 const songTitleInput = document.getElementById("songTitle");
 const artistInput = document.getElementById("artist");
 const requesterInput = document.getElementById("requester");
 const message = document.getElementById("message");
 
-//elements
-
+// Check required elements
 if (
     songForm &&
     songTitleInput &&
     artistInput &&
-    requesterInput &&
-    message
+    requesterInput
 ) {
 
     songForm.addEventListener("submit", async (event) => {
@@ -30,69 +28,78 @@ if (
             return;
         }
 
-       //fetch value
-
+        // Get input values
         const songTitle = songTitleInput.value.trim();
         const artist = artistInput.value.trim();
         const requester = requesterInput.value.trim();
 
-        //validation
+        // Display message
+        function showMessage(text, color) {
+            if (message) {
+                message.textContent = text;
+                message.style.color = color;
+            }
+        }
 
+        // Validate inputs
         if (!songTitle || !artist) {
-
-            message.textContent =
-                "Please enter the song title and artist.";
-
-            message.style.color = "#ef4444";
-
+            showMessage(
+                "Please enter the song title and artist.",
+                "#ef4444"
+            );
             return;
         }
 
-        if (songTitle.length > 120 || artist.length > 100 || requester.length > 60) {
-
-            message.textContent =
-                "One or more fields exceed the allowed character limit.";
-
-            message.style.color = "#ef4444";
-
+        if (
+            songTitle.length > 120 ||
+            artist.length > 100 ||
+            requester.length > 60
+        ) {
+            showMessage(
+                "One or more fields exceed the allowed character limit.",
+                "#ef4444"
+            );
             return;
         }
 
-        
-        // submit resquest
+        // Disable button while submitting
         submitButton.disabled = true;
         submitButton.textContent = "Submitting...";
 
-        message.textContent = "";
+        showMessage("", "");
 
         try {
 
+            // Submit request to Firebase
             await addRequest({
-                songTitle,
-                artist,
-                requester
+                songTitle: songTitle,
+                artist: artist,
+                requester: requester
             });
 
-            message.textContent =
-                "Your song request has been submitted successfully!";
+            showMessage(
+                "Your song request has been submitted successfully!",
+                "#22c55e"
+            );
 
-            message.style.color = "#22c55e";
-
+            // Clear form after successful submission
             songForm.reset();
 
         } catch (error) {
 
             console.error("Submission error:", error);
 
-            message.textContent =
-                "Unable to submit your request. Please try again.";
-
-            message.style.color = "#ef4444";
+            showMessage(
+                "Unable to submit your request. Please try again.",
+                "#ef4444"
+            );
 
         } finally {
 
+            // Restore submit button
             submitButton.disabled = false;
             submitButton.textContent = "Submit Request";
+
         }
 
     });
@@ -102,4 +109,5 @@ if (
     console.error(
         "Song request form could not initialize. Check the HTML element IDs."
     );
+
 }
