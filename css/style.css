@@ -6,54 +6,90 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #101827;
-    color: #ffffff;
-
     min-height: 100vh;
 
     display: flex;
     justify-content: center;
     align-items: center;
 
-    padding: 20px;
+    padding: 25px;
+
+    /* Uploaded circus background */
+    background:
+        linear-gradient(
+            rgba(45, 8, 13, 0.25),
+            rgba(45, 8, 13, 0.40)
+        ),
+        url("../Web.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    color: #42171b;
     line-height: 1.5;
 }
+
+/* Request container*/
 
 .request-container {
     width: 100%;
     max-width: 430px;
 
-    padding: 35px;
+    padding: 38px;
 
-    background: #1e293b;
+    /* Solid cream panel */
+    background: #fff8e9;
 
-    border: 1px solid #334155;
+    border: 3px solid #d5a84d;
     border-radius: 18px;
 
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.45),
+        0 0 0 6px rgba(91, 20, 27, 0.8);
 
     overflow-wrap: anywhere;
 }
 
+/* MUSIC ICON*/
+
 .music-icon {
-    font-size: 45px;
+    font-size: 48px;
     text-align: center;
-    color: #60a5fa;
-    margin-bottom: 10px;
+
+    color: #a9232c;
+
+    margin-bottom: 8px;
+
+    text-shadow: 2px 2px 0 #e7c46e;
 }
+
+/* HEADINGS */
 
 h1 {
     text-align: center;
-    font-size: 30px;
+
+    font-size: 32px;
+    font-weight: 900;
+
+    letter-spacing: 2px;
+
+    color: #771e27;
+
     margin-bottom: 8px;
 }
 
 .subtitle {
     text-align: center;
-    color: #94a3b8;
-    margin-bottom: 30px;
+
+    color: #80604c;
+
+    margin-bottom: 28px;
     font-size: 14px;
 }
+
+/* FORM */
 
 form {
     display: flex;
@@ -64,6 +100,9 @@ form {
 label {
     font-size: 14px;
     font-weight: bold;
+
+    color: #5b2025;
+
     margin-top: 8px;
 }
 
@@ -71,74 +110,112 @@ input {
     width: 100%;
     padding: 14px;
 
-    background: #0f172a;
-    color: white;
+    background: #ffffff;
+    color: #42171b;
 
-    border: 1px solid #475569;
-    border-radius: 8px;
+    border: 1px solid #d8c49e;
+    border-radius: 9px;
 
     outline: none;
     font-size: 14px;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder {
+    color: #a99a88;
 }
 
 input:focus {
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+    border-color: #a9232c;
+
+    box-shadow:
+        0 0 0 3px rgba(169, 35, 44, 0.13);
 }
+
+/* SUBMIT BUTTON */
 
 button {
     width: 100%;
-    padding: 14px;
-    margin-top: 15px;
+    padding: 15px;
 
-    background: #3b82f6;
-    color: white;
+    margin-top: 18px;
 
-    border: none;
-    border-radius: 8px;
+    background: #a9232c;
+    color: #fff8e9;
+
+    border: 2px solid #d5a84d;
+    border-radius: 9px;
 
     font-size: 15px;
     font-weight: bold;
+    letter-spacing: 1px;
 
     cursor: pointer;
-    transition: background 0.2s;
+
+    transition: background 0.2s, transform 0.2s;
 }
 
 button:hover {
-    background: #2563eb;
+    background: #7c1922;
+    transform: translateY(-2px);
 }
 
 button:focus-visible {
-    outline: 3px solid #93c5fd;
+    outline: 3px solid #d5a84d;
     outline-offset: 3px;
 }
 
 button:disabled {
     opacity: 0.6;
     cursor: not-allowed;
+    transform: none;
 }
+
+/* FEEDBACK MESSAGE */
 
 #message {
     text-align: center;
+
     margin-top: 18px;
+
     font-size: 14px;
+    font-weight: bold;
+
     min-height: 20px;
 }
 
+/* FOOTER */
+
 footer {
     text-align: center;
-    color: #64748b;
+
+    color: #92765d;
+
     font-size: 12px;
-    margin-top: 30px;
+    margin-top: 28px;
 }
+
+/* MOBILE RESPONSIVENESS */
 
 @media (max-width: 480px) {
 
+    body {
+        padding: 18px;
+
+        background-attachment: scroll;
+        background-position: center;
+    }
+
     .request-container {
-        padding: 25px;
+        padding: 26px 23px;
     }
 
     h1 {
-        font-size: 26px;
+        font-size: 27px;
+    }
+
+    .music-icon {
+        font-size: 42px;
     }
 }
