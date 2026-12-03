@@ -1,7 +1,5 @@
 
-/* ==============================
-   GLOBAL
-============================== */
+/*  GLOBAL */
 
 * {
     margin: 0;
@@ -31,9 +29,7 @@ body {
     font-size: 14px;
 }
 
-/* ==============================
-   LOGIN
-============================== */
+/* LOGIN */
 
 .login-section {
     min-height: 100vh;
@@ -123,9 +119,7 @@ button {
     font-size: 12px;
 }
 
-/* ==============================
-   DASHBOARD HEADER
-============================== */
+/* DASHBOARD HEADER */
 
 .dashboard {
     width: 96%;
@@ -180,9 +174,7 @@ button:disabled {
     cursor: not-allowed;
 }
 
-/* ==============================
-   DASHBOARD CONTENT
-============================== */
+/* DASHBOARD CONTENT */
 
 .dashboard-content {
     width: 90%;
@@ -190,9 +182,7 @@ button:disabled {
     margin: 55px auto 30px;
 }
 
-/* ==============================
-   STATISTICS
-============================== */
+/* STATISTICS */
 
 .stats-container {
     display: grid;
@@ -222,9 +212,7 @@ button:disabled {
     overflow-wrap: anywhere;
 }
 
-/* ==============================
-   SONG REQUESTS
-============================== */
+/* SONG REQUESTS */
 
 .requests-section {
     background: var(--purple);
@@ -273,9 +261,7 @@ button:disabled {
     outline: 2px solid #ddd6fe;
 }
 
-/* ==============================
-   TABLE
-============================== */
+/* table */
 
 .table-container {
     width: 100%;
@@ -319,9 +305,7 @@ tbody tr:hover {
     background: rgba(255, 255, 255, 0.08);
 }
 
-/* ==============================
-   REQUEST STATUS BADGES
-============================== */
+/* REQUEST STATUS BADGES */
 
 .status-badge {
     display: inline-block;
@@ -348,9 +332,7 @@ tbody tr:hover {
     color: #fca5a5;
 }
 
-/* ==============================
-   STATUS ACTION BUTTONS
-============================== */
+/* STATUS ACTION BUTTONS */
 
 .status-actions {
     display: flex;
@@ -403,6 +385,20 @@ tbody tr:hover {
     border-color: #dc2626;
 }
 
+/* DELETE BUTTON */
+
+.delete-button {
+    color: #fecaca;
+    background: rgba(220, 38, 38, 0.15);
+    border-color: rgba(220, 38, 38, 0.4);
+}
+
+.delete-button:hover {
+    color: #ffffff;
+    background: #b91c1c;
+    border-color: #b91c1c;
+}
+
 /* BUTTON FOCUS */
 
 .status-action:focus-visible {
@@ -415,9 +411,7 @@ tbody tr:hover {
     cursor: not-allowed;
 }
 
-/* ==============================
-   MESSAGES
-============================== */
+/*MESSAGES */
 
 .empty-message {
     text-align: center;
@@ -431,9 +425,7 @@ tbody tr:hover {
     font-size: 12px;
 }
 
-/* ==============================
-   RESPONSIVE
-============================== */
+/* RESPONSIVE */
 
 @media (max-width: 700px) {
 

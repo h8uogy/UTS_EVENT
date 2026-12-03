@@ -2,6 +2,7 @@
 import {
     subscribeToRequests,
     updateRequestStatus,
+    deleteRequest,
     auth
 } from "./firebase.js";
 
@@ -12,16 +13,15 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 
-// ==========================================
+
 // ADMIN CONFIGURATION
-// ==========================================
 
 const ADMIN_UID = "kI3t54wFErVS1hNnL49xSgZyWlH3";
 
 
-// ==========================================
+
 // HTML ELEMENTS
-// ==========================================
+
 
 // Login
 const loginSection = document.getElementById("loginSection");
@@ -42,9 +42,8 @@ const totalRequests = document.getElementById("totalRequests");
 const latestRequest = document.getElementById("latestRequest");
 
 
-// ==========================================
+
 // ELEMENT VALIDATION
-// ==========================================
 
 const requiredElements = [
     loginSection,
@@ -65,19 +64,13 @@ if (requiredElements.some(element => !element)) {
     );
 }
 
-
-// ==========================================
 // DATA
-// ==========================================
+
 
 let allRequests = [];
 let unsubscribeRequests = null;
 
-
-// ==========================================
 // ADMIN LOGIN
-// ==========================================
-
 loginForm.addEventListener("submit", async (event) => {
 
     event.preventDefault();
@@ -114,11 +107,7 @@ loginForm.addEventListener("submit", async (event) => {
 
 });
 
-
-// ==========================================
 // AUTHENTICATION CHECKER
-// ==========================================
-
 onAuthStateChanged(auth, async (user) => {
 
     if (user && user.uid === ADMIN_UID) {
@@ -155,11 +144,7 @@ onAuthStateChanged(auth, async (user) => {
 
 });
 
-
-// ==========================================
 // SHOW DASHBOARD
-// ==========================================
-
 function showDashboard() {
 
     loginSection.hidden = true;
@@ -171,11 +156,7 @@ function showDashboard() {
 
 }
 
-
-// ==========================================
 // START REAL-TIME DASHBOARD
-// ==========================================
-
 function startDashboard() {
 
     if (unsubscribeRequests) return;
@@ -219,11 +200,7 @@ function startDashboard() {
 
 }
 
-
-// ==========================================
 // STOP DASHBOARD
-// ==========================================
-
 function stopDashboard() {
 
     if (unsubscribeRequests) {
@@ -245,11 +222,7 @@ function stopDashboard() {
 
 }
 
-
-// ==========================================
 // DATE HELPER
-// ==========================================
-
 function getRequestDate(request) {
 
     if (!request.createdAt) return null;
@@ -266,11 +239,7 @@ function getRequestDate(request) {
 
 }
 
-
-// ==========================================
 // UPDATE STATISTICS
-// ==========================================
-
 function updateStatistics() {
 
     totalRequests.textContent = allRequests.length;
@@ -309,11 +278,7 @@ function updateStatistics() {
 
 }
 
-
-// ==========================================
 // CREATE STATUS BUTTON
-// ==========================================
-
 function createStatusButton(request, status, label, symbol) {
 
     const button = document.createElement("button");
@@ -376,11 +341,61 @@ function createStatusButton(request, status, label, symbol) {
 
 }
 
+// CREATE DELETE BUTTON
+function createDeleteButton(request) {
 
-// ==========================================
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "status-action delete-button";
+    button.textContent = "🗑 Delete";
+
+    button.addEventListener("click", async () => {
+
+        if (button.disabled) return;
+
+        const confirmed = window.confirm(
+            `Are you sure you want to delete "${request.songTitle}" by ${request.artist}?\n\nThis action cannot be undone.`
+        );
+
+        if (!confirmed) return;
+
+        const buttons = button.parentElement.querySelectorAll("button");
+
+        buttons.forEach(item => {
+            item.disabled = true;
+        });
+
+        requestMessage.textContent =
+            `Deleting "${request.songTitle}"...`;
+
+        try {
+
+            await deleteRequest(request.id);
+
+            requestMessage.textContent =
+                `"${request.songTitle}" was deleted successfully.`;
+
+        } catch (error) {
+
+            console.error("Delete error:", error);
+
+            requestMessage.textContent =
+                "Unable to delete request. Check your Firestore permissions.";
+
+            buttons.forEach(item => {
+                item.disabled = false;
+            });
+
+        }
+
+    });
+
+    return button;
+
+}
+
 // DISPLAY REQUESTS
-// ==========================================
-
 function displayRequests(requests) {
 
     requestList.innerHTML = "";
@@ -461,7 +476,13 @@ function displayRequests(requests) {
             "✕"
         );
 
-        statusButtons.append(doneButton, skippedButton);
+        const deleteButton = createDeleteButton(request);
+
+        statusButtons.append(
+            doneButton,
+            skippedButton,
+            deleteButton
+        );
 
         statusCell.append(statusBadge, statusButtons);
 
@@ -479,11 +500,7 @@ function displayRequests(requests) {
 
 }
 
-
-// ==========================================
 // SEARCH REQUESTS
-// ==========================================
-
 function filterRequests() {
 
     const searchValue = searchRequests.value
@@ -510,11 +527,7 @@ function filterRequests() {
 
 searchRequests.addEventListener("input", filterRequests);
 
-
-// ==========================================
 // ADMIN LOGOUT
-// ==========================================
-
 logoutButton.addEventListener("click", async () => {
 
     logoutButton.disabled = true;
